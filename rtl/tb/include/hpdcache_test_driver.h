@@ -27,7 +27,11 @@
 // #include "sequence.h"
 // #include "transaction_pool.h"
 // acquire_transaction(), allocate_id(). TODO ça include mais ça les reconnaît pas ??
+
+// #define FORMAL_TC
+#ifdef FORMAL_TC
 #include "tb.hpp"
+#endif
 
 using namespace sc_core;
 using namespace sc_dt;
@@ -48,8 +52,6 @@ public:
 
     sc_fifo_out<hpdcache_test_transaction_req> sb_core_req_o;
     sc_fifo_out<hpdcache_test_transaction_resp> sb_core_resp_o;
-
-    // #define FORMAL_TC
     
     #ifdef FORMAL_TC //////////////////////////////////////// EXPLORATION TEST CASE
     CAESAR_TYPE_HIDE_1 match_input = NULL; // static

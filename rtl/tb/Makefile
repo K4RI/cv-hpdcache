@@ -109,8 +109,11 @@ VERILATOR_FLAGS     += -Wall -Wno-fatal \
                        -O3 -I$(HPDCACHE_DIR)/rtl/src \
                        --x-assign unique --x-initial unique
 
+FORMAL_TC=
+ifdef FORMAL_TC
 VERILATOR_FLAGS     += -CFLAGS "-std=c++17 -I${CADP}/incl -I$(TB_DIR)/OUTILS/testcase_to_testbench" \
 					   -LDFLAGS "-L${CADP}/bin.x64 -lcaesar -lBCG -lBCG_IO -lcaesar_plug -lm"
+endif
 
 ifneq ($(DISABLE_TRACE),1)
 VERILATOR_FLAGS += --trace --trace-structs
