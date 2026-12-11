@@ -23,15 +23,28 @@
 #include <systemc>
 #include <verilated.h>
 
+///////////////////////////////////////////////////
 #include "hpdcache_test_sequence.h"
 // #include "sequence.h"
 // #include "transaction_pool.h"
-// acquire_transaction(), allocate_id(). TODO ça include mais ça les reconnaît pas ??
+
+/*
+acquire_transaction() : def dans "sc_verif_lib/include/sequence.h" et "sc_verif_lib/include/transaction_pool.h"
+allocate_id() : def dans "include/hpdcache_test_sequence.h"
+
+uniquement employés dans les "sequence_lib/hpdcache_test_*_seq.h"
+    qui héritent de "hpdcache_test_sequence.h", qui #include "sequence.h", qui #include "transaction_pool.h"
+
+ERREUR TODO : ici les fichiers sont bien repérés, puisqu'en écrivant mal leur nom il sort une erreur "No such file or directory"
+                mais "error: ‘acquire_transaction’ / ‘allocate_id’ was not declared in this scope", comme quand on efface l'include ?
+                pb de format pour l'appel ? est-ce une méthode uniquement appelable depuis des instances de hpdcache_test_sequence ?
+*/
 
 // #define FORMAL_TC
 #ifdef FORMAL_TC
 #include "tb.hpp"
 #endif
+///////////////////////////////////////////////////
 
 using namespace sc_core;
 using namespace sc_dt;
@@ -180,6 +193,10 @@ private:
     void drive_request()
     {
         transaction_ptr t;
+        
+        t = acquire_transaction<hpdcache_test_transaction_req>();
+        t->req_tid = allocate_id();
+        
         for (;;) {
             #ifndef FORMAL_TC
             t = std::dynamic_pointer_cast<hpdcache_test_transaction_req>(transaction_fifo_i.read());
